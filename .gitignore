@@ -4,3 +4,4 @@ cmake/bump-version
 build/
 debug/
 release/
+src/
