@@ -272,7 +272,7 @@ option(ENABLE_LIMITER_VER_ADV "LIMITER_VER_ADV" OFF)
 #        If your PETSc is 2.3.2 or older, uncomment this flag
 #--------------------------------------------------------------------------
 
-option(ENABLE_OLD_PETSC "OLD_PETSC" ON)
+option(ENABLE_OLD_PETSC "OLD_PETSC" OFF)
 
 #--------------------------------------------------------------------------
 #        DEVELOPMENT FLAGS
@@ -554,6 +554,9 @@ if (NOT INTERNAL_NETCDF)
     find_package(NetCDF REQUIRED)
 endif()
 
+if (PETSC_FOUND)
+    include_directories(${PETSC_INCLUDE_DIR})
+endif()
 
 if (ENABLE_MPI)
     set(ENABLE_MULTIPROCESSOR ON)

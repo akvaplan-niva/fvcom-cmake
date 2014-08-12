@@ -248,6 +248,7 @@ target_link_libraries(fvcom.bin
     ${FPROJ_LIBRARY}
     ${BLAS_LIBRARIES}
     ${LAPACK_LIBRARIES}
+    ${PETSC_LIBRARIES}
     ${NETCDF_LIBRARIES_F90}
     )
 
