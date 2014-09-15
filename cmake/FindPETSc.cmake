@@ -29,14 +29,14 @@ endif ()
 
 find_path(PETSC_INCLUDE_DIR
     NAMES petsc.h
-    PATHS ${PETSC_ROOT} $ENV{PETSC_ROOT}
+    PATHS ${PETSC_ROOT} $ENV{PETSC_ROOT} $ENV{PETSC_DIR}
     PATH_SUFFIXES include
     NO_DEFAULT_PATH
     )
 find_path(PETSC_INCLUDE_DIR petsc.h)
 
 find_library(PETSC_LIBRARIES petsc
-    PATHS ${PETSC_ROOT} $ENV{PETSC_ROOT}
+    PATHS ${PETSC_ROOT} $ENV{PETSC_ROOT} $ENV{PETSC_DIR} $ENV{PETSC_ARCH}
     PATH_SUFFIXES lib
     NO_DEFAULT_PATH
     )
@@ -44,7 +44,7 @@ find_library(PETSC_LIBRARIES petsc)
 
 find_path(PETSC_LIBRARY_DIR
     NAMES libpetsc.so libpetsc.a
-    PATHS ${PETSC_ROOT} $ENV{PETSC_ROOT}
+    PATHS ${PETSC_ROOT} $ENV{PETSC_ROOT} $ENV{PETSC_DIR} $ENV{PETSC_ARCH}
     PATH_SUFFIXES lib lib64
     )
 

@@ -556,6 +556,7 @@ endif()
 
 if (PETSC_FOUND)
     include_directories(${PETSC_INCLUDE_DIR})
+    include_directories(${PETSC_ROOT})
 endif()
 
 if (ENABLE_MPI)
