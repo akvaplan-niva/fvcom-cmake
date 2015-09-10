@@ -15,12 +15,14 @@ option(ENABLE_MPI "Enable MPI parallelization" OFF)
 option(ENABLE_OPENMP "Enable OpenMP parallelization" OFF)
 option(ENABLE_CODE_COVERAGE "Compile with code coverage turned on" OFF)
 option(ENABLE_SYMBIOSES "Enable the SYMBIOSES interface" OFF)
+option(ENABLE_ICESHELF "Enable the ICESHELF interface" OFF)
 
 option(INTERNAL_NETCDF "Build internal NetCDF library" OFF)
 option(INTERNAL_PROJ "Build internal Proj library" ON)
 option(INTERNAL_FPROJ "Build internal FProj library" ON)
 option(INTERNAL_JULIAN "Build internal Julian library" ON)
 option(INTERNAL_METIS "Build internal METIS library" ON)
+
 
 #--------------------------------------------------------------------------
 #        PRECISION          DEFAULT PRECISION: SINGLE                     
@@ -295,6 +297,10 @@ include(UseGlobalBuildTree)
 include(ConfigCompilerFlags)
 
 # Definitions and setting for each option
+
+if(ENABLE_ICESHELF)
+    add_definitions(-DICESHELF)
+endif()
 
 if(ENABLE_DOUBLE_PRECISION)
     add_definitions(-DDOUBLE_PRECISION)
