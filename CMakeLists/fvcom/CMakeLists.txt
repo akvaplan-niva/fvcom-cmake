@@ -15,7 +15,6 @@ ${srcdir}/mod_par.F
 ${srcdir}/mod_ncll.F
 ${srcdir}/mod_nctools.F
 ${srcdir}/mod_wd.F
-${srcdir}/mod_isf.F
 ${srcdir}/mod_sng.F
 ${srcdir}/mod_heatflux.F
 ${srcdir}/mod_input.F
