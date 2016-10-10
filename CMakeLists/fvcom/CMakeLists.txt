@@ -94,6 +94,7 @@ if (ENABLE_TURBINES)
     set (MODS ${MODS} ${srcdir}/mod_turbines.F)
 endif()
 
+
 set (MODS_W
 ${srcdir}/mod_main_wave.F
 ${srcdir}/swmod1.F
@@ -168,6 +169,7 @@ ${srcdir}/startup_type.F
 ${srcdir}/edge_len.F
 ${srcdir}/adcor.F
 ${srcdir}/icing.F
+${srcdir}/app_viks.F
 ${srcdir}/rho_pmean.F
 ${srcdir}/calc_vort.F
 ${srcdir}/namelist.F
