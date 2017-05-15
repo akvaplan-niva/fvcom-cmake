@@ -513,7 +513,7 @@ endif()
 
 if(ENABLE_WAVE_OFFLINE)
     add_definitions(-DWAVE_OFFLINE)
-    find_package(PETSc REQUIRED)
+#    find_package(PETSc REQUIRED)
 endif()
 
 if(ENABLE_THIN_DAM)
