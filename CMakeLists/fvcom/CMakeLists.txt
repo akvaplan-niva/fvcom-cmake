@@ -94,6 +94,10 @@ if (ENABLE_TURBINES)
     set (MODS ${MODS} ${srcdir}/mod_turbines.F)
 endif()
 
+if (ENABLE_TVD)
+    set (MODS ${MODS} ${srcdir}/mod_tvd.F)
+endif()
+
 if (ENABLE_HEATING_CALCULATED)
     set (MODS ${MODS} ${srcdir}/mod_heatflux.F)
 endif()

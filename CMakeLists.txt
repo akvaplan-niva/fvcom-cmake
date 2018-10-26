@@ -45,7 +45,7 @@ option(ENABLE_SPHERICAL "SPHERICAL" OFF)
 #                           UNCOMMENT TO INCLUDE FLOODYING/DRYING
 #--------------------------------------------------------------------------
 
-option(ENABLE_WET_DRY "WET_DRY" ON)
+option(ENABLE_WET_DRY "WET_DRY" OFF)
 
 #--------------------------------------------------------------------------
 #        MULTI_PROCESSOR    INCLUDES PARALLELIZATION WITH MPI
@@ -278,7 +278,7 @@ option(ENABLE_LIMITER_VER_ADV "LIMITER_VER_ADV" OFF)
 #        If your PETSc is 2.3.2 or older, uncomment this flag
 #--------------------------------------------------------------------------
 
-option(ENABLE_OLD_PETSC "OLD_PETSC" ON)
+option(ENABLE_OLD_PETSC "OLD_PETSC" OFF)
 
 #--------------------------------------------------------------------------
 #        DEVELOPMENT FLAGS
@@ -296,6 +296,18 @@ option(ENABLE_DEVELOP5 "DEVELOP5" OFF)
 #------------------------------------------------------------------------
 
 option(ENABLE_TURBINES "TURBINES" OFF)
+
+#-------------------------------------------------------------------------
+#       TVD HORIZONATL ADVECTION
+#-------------------------------------------------------------------------
+
+option(ENABLE_TVD "TVD" OFF)
+
+#-------------------------------------------------------------------------
+#       OBSICE OBSERVED ICE COVER
+#-------------------------------------------------------------------------
+
+option(ENABLE_OBSICE "OBSICE" OFF)
 
 #-------------------------------------------------------------------------
 #       SALT PRECIPITATION
@@ -547,6 +559,14 @@ endif()
 
 if(ENABLE_TURBINES)
     add_definitions(-DTURBINES)
+endif()
+
+if(ENABLE_TVD)
+    add_definitions(-DTVD)
+endif()
+
+if(ENABLE_OBSICE)
+    add_definitions(-DOBSICE)
 endif()
 
 if(ENABLE_SALTLAKE)
