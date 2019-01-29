@@ -15,14 +15,12 @@ option(ENABLE_MPI "Enable MPI parallelization" OFF)
 option(ENABLE_OPENMP "Enable OpenMP parallelization" OFF)
 option(ENABLE_CODE_COVERAGE "Compile with code coverage turned on" OFF)
 option(ENABLE_SYMBIOSES "Enable the SYMBIOSES interface" OFF)
-option(ENABLE_ICESHELF "Enable the ICESHELF interface" OFF)
 
 option(INTERNAL_NETCDF "Build internal NetCDF library" OFF)
 option(INTERNAL_PROJ "Build internal Proj library" ON)
 option(INTERNAL_FPROJ "Build internal FProj library" ON)
 option(INTERNAL_JULIAN "Build internal Julian library" ON)
 option(INTERNAL_METIS "Build internal METIS library" ON)
-
 
 #--------------------------------------------------------------------------
 #        PRECISION          DEFAULT PRECISION: SINGLE                     
@@ -47,7 +45,7 @@ option(ENABLE_SPHERICAL "SPHERICAL" OFF)
 #                           UNCOMMENT TO INCLUDE FLOODYING/DRYING
 #--------------------------------------------------------------------------
 
-option(ENABLE_WET_DRY "WET_DRY" OFF)
+option(ENABLE_WET_DRY "WET_DRY" ON)
 
 #--------------------------------------------------------------------------
 #        MULTI_PROCESSOR    INCLUDES PARALLELIZATION WITH MPI
@@ -187,6 +185,9 @@ option(ENABLE_DYE_RELEASE "DYE_RELEASE" OFF)
 #--------------------------------------------------------------------------
 
 option(ENABLE_SEDIMENT "SEDIMENT" OFF)
+option(ENABLE_ORIG_SED  "ORIG_SED" OFF)
+option(ENABLE_CSTMS_SED  "CSTMS_SED" OFF)
+option(ENABLE_FLUID_MUD  "FLUID_MUD" OFF)
 option(ENABLE_OFFLINE_SEDIMENT "OFFLINE_SEDIMENT" OFF)
 option(ENABLE_RRKF "RRKF" OFF)
 option(ENABLE_ENKF "ENKF" OFF)
@@ -280,7 +281,7 @@ option(ENABLE_LIMITER_VER_ADV "LIMITER_VER_ADV" OFF)
 #        If your PETSc is 2.3.2 or older, uncomment this flag
 #--------------------------------------------------------------------------
 
-option(ENABLE_OLD_PETSC "OLD_PETSC" OFF)
+option(ENABLE_OLD_PETSC "OLD_PETSC" ON)
 
 #--------------------------------------------------------------------------
 #        DEVELOPMENT FLAGS
@@ -300,18 +301,6 @@ option(ENABLE_DEVELOP5 "DEVELOP5" OFF)
 option(ENABLE_TURBINES "TURBINES" OFF)
 
 #-------------------------------------------------------------------------
-#       TVD HORIZONATL ADVECTION
-#-------------------------------------------------------------------------
-
-option(ENABLE_TVD "TVD" OFF)
-
-#-------------------------------------------------------------------------
-#       OBSICE OBSERVED ICE COVER
-#-------------------------------------------------------------------------
-
-option(ENABLE_OBSICE "OBSICE" OFF)
-
-#-------------------------------------------------------------------------
 #       SALT PRECIPITATION
 #-------------------------------------------------------------------------
 
@@ -319,13 +308,35 @@ option(ENABLE_SALTLAKE "SALTLAKE" OFF)
 
 option(ENABLE_FABM "FABM" OFF)
 
+#--------------------------------------------------------
+# Dynamic/Thermodynamic IceShelf
+#---------------------------------------------------------
+option(ENABLE_ICESHELF "Enable the ICESHELF interface" OFF)
+option(ENABLE_ISOMIP "Enable the ISOMIP interface" OFF)
+option(ENABLE_ICEDRAFTMORPHY "Enable the ICEDRAFTMORPHY interface" OFF)
+
+#-------------------------------------------------------------------------
+#       TVD HORIZONATL ADVECTION
+#-------------------------------------------------------------------------
+
+option(ENABLE_TVD "TVD" OFF)
+
+
 include(UseGlobalBuildTree)
 include(ConfigCompilerFlags)
 
 # Definitions and setting for each option
+ if(ENABLE_ICESHELF)
+     add_definitions(-DICESHELF)
+ endif()
 
-if(ENABLE_ICESHELF)
-    add_definitions(-DICESHELF)
+ if(ENABLE_ISOMIP)
+     add_definitions(-DISOMIP)
+ endif()
+
+ 
+if(ENABLE_ICEDRAFTMORPHY)
+    add_definitions(-DICEDRAFTMORPHY)
 endif()
 
 if(ENABLE_DOUBLE_PRECISION)
@@ -443,6 +454,19 @@ endif()
 if(ENABLE_SEDIMENT)
     add_definitions(-DSEDIMENT)
 endif()
+
+if(ENABLE_ORIG_SED)
+    add_definitions(-DORIG_SED)
+endif()
+
+if(ENABLE_CSTMS_SED)
+    add_definitions(-DCSTMS_SED)
+endif()
+
+if(ENABLE_FLUID_MUD)
+    add_definitions(-DFLUID_MUD)
+endif()
+
 
 if(ENABLE_OFFLINE_SEDIMENT)
     add_definitions(-DOFFLINE_SEDIMENT)
@@ -565,14 +589,6 @@ endif()
 
 if(ENABLE_TURBINES)
     add_definitions(-DTURBINES)
-endif()
-
-if(ENABLE_TVD)
-    add_definitions(-DTVD)
-endif()
-
-if(ENABLE_OBSICE)
-    add_definitions(-DOBSICE)
 endif()
 
 if(ENABLE_SALTLAKE)

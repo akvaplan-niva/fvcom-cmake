@@ -84,6 +84,8 @@ ${srcdir}/mod_plbc.F
 ${srcdir}/mod_dam.F
 ${srcdir}/mod_station_timeseries.F
 ${srcdir}/mod_boundschk.F
+${srcdir}/fvcom_api.F
+${srcdir}/mod_isf.F
     )
 
 if (ENABLE_DYE_RELEASE)
@@ -233,7 +235,7 @@ add_library(fvcom SHARED
     ${COBJS}
     )
 
-add_executable(fvcom.bin ${srcdir}/fvcom.F)
+add_executable(fvcom.bin ${srcdir}/fvcom_driver.F)
 
 if (ENABLE_GOTM)
     set (GOTM_LIBS
