@@ -315,6 +315,10 @@ option(ENABLE_ICESHELF "Enable the ICESHELF interface" OFF)
 option(ENABLE_ISOMIP "Enable the ISOMIP interface" OFF)
 option(ENABLE_ICEDRAFTMORPHY "Enable the ICEDRAFTMORPHY interface" OFF)
 
+#-----------------------------------------------------------------------
+#  For FISOC coupling
+#-----------------------------------------------------------------------
+option(ENABLE_FVCOM_API "Enable the FVCOM_API  interface" OFF)
 #-------------------------------------------------------------------------
 #       TVD HORIZONATL ADVECTION
 #-------------------------------------------------------------------------
@@ -338,6 +342,11 @@ include(ConfigCompilerFlags)
 if(ENABLE_ICEDRAFTMORPHY)
     add_definitions(-DICEDRAFTMORPHY)
 endif()
+
+if(ENABLE_FVCOM_API)
+     add_definitions(-DFVCOM_API)
+endif()
+
 
 if(ENABLE_DOUBLE_PRECISION)
     add_definitions(-DDOUBLE_PRECISION)
