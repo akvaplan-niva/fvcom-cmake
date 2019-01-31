@@ -47,9 +47,9 @@ if (INTERNAL_JULIAN)
         INSTALL_DIR ${instdir}/${extname}
         )
     set (JULIAN_INCLUDE_DIR
-        ${instdir}/${extname}/include CACHE PATH "Julian includes")
+        ${libsdir}/install/include CACHE PATH "Julian includes")
     set (JULIAN_LIBRARY
-        ${instdir}/${extname}/lib/libjulian.a CACHE FILEPATH "Julian libraries")
+        ${libsdir}/install/lib/libjulian.a CACHE FILEPATH "Julian libraries")
 endif()
 
 if (INTERNAL_METIS)
@@ -67,9 +67,9 @@ if (INTERNAL_METIS)
         INSTALL_DIR ${instdir}/${extname}
         )
     set (METIS_INCLUDE_DIR
-        ${instdir}/${extname}/include CACHE PATH "METIS includes")
+        ${libsdir}/install/include CACHE PATH "METIS includes")
     set (METIS_LIBRARY
-        ${instdir}/${extname}/lib/libmetis.a CACHE FILEPATH "METIS libraries")
+        ${libsdir}/install/lib/libmetis.a CACHE FILEPATH "METIS libraries")
 endif()
 
 if (INTERNAL_PROJ)
@@ -88,9 +88,9 @@ if (INTERNAL_PROJ)
             --prefix=${instdir}/${extname}
         )
     set (PROJ_INCLUDE_DIR
-        ${instdir}/${extname}/include CACHE PATH "PROJ includes")
+        ${libsdir}/install/include CACHE PATH "PROJ includes")
     set (PROJ_LIBRARY
-        ${instdir}/${extname}/lib/libproj.a CACHE FILEPATH "PROJ libraries")
+        ${libsdir}/install/lib/libproj.a CACHE FILEPATH "PROJ libraries")
 endif()
 
 if (INTERNAL_FPROJ)
@@ -121,9 +121,9 @@ if (INTERNAL_FPROJ)
         DEPENDEES configure
         )
     set (FPROJ_INCLUDE_DIR
-        ${instdir}/${extname}/include CACHE PATH "FPROJ4 includes")
+        ${libsdir}/install/include CACHE PATH "FPROJ4 includes")
     set (FPROJ_LIBRARY
-        ${instdir}/${extname}/lib/libfproj4.a CACHE FILEPATH "FPROJ4 libraries")
+        ${libsdir}/install/lib/libfproj4.a CACHE FILEPATH "FPROJ4 libraries")
 endif()
 
 #if (ENABLE_GOTM)

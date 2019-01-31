@@ -1,0 +1,10 @@
+To bulid FVCOM with cmake on elmeruser virtual machine:
+
+1) clone appropriate fvcom source code and install local libraries therein as using the makefile.vm_elmericeuser
+
+2) link FVCOM_source directory into fvcom-cmake/src directory
+
+3) create new run directory (e.g. fvcom_test/build) and setup compilation environment by typing
+   ./setup --mpi --force /home/elmeruser/Source/fvcom_test/bulid
+
+4) follow the instructions on the screen to configure the preprocessor options, generate a makefile and bulid the model
