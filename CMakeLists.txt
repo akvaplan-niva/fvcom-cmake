@@ -353,7 +353,7 @@ if(ENABLE_FISOC_DRAFT)
      add_definitions(-DFISOC_DRAFT)
 endif()
 
-if(ENABLE_FISCO_DDDT)
+if(ENABLE_FISOC_DDDT)
      add_definitions(-DFISOC_DDDT)
 endif()
 
