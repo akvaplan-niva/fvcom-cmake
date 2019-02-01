@@ -281,7 +281,7 @@ option(ENABLE_LIMITER_VER_ADV "LIMITER_VER_ADV" OFF)
 #        If your PETSc is 2.3.2 or older, uncomment this flag
 #--------------------------------------------------------------------------
 
-option(ENABLE_OLD_PETSC "OLD_PETSC" ON)
+option(ENABLE_OLD_PETSC "OLD_PETSC" OFF)
 
 #--------------------------------------------------------------------------
 #        DEVELOPMENT FLAGS
@@ -319,6 +319,8 @@ option(ENABLE_ICEDRAFTMORPHY "Enable the ICEDRAFTMORPHY interface" OFF)
 #  For FISOC coupling
 #-----------------------------------------------------------------------
 option(ENABLE_FVCOM_API "Enable the FVCOM_API  interface" OFF)
+option(ENABLE_FISOC_DRAFT "Enable the FISOC DRAFT  interface" OFF)
+option(ENABLE_FISOC_DDDT  "Enable the FISOC DDDT  interface" OFF)
 #-------------------------------------------------------------------------
 #       TVD HORIZONATL ADVECTION
 #-------------------------------------------------------------------------
@@ -347,6 +349,13 @@ if(ENABLE_FVCOM_API)
      add_definitions(-DFVCOM_API)
 endif()
 
+if(ENABLE_FISOC_DRAFT)
+     add_definitions(-DFISOC_DRAFT)
+endif()
+
+if(ENABLE_FISCO_DDDT)
+     add_definitions(-DFISOC_DDDT)
+endif()
 
 if(ENABLE_DOUBLE_PRECISION)
     add_definitions(-DDOUBLE_PRECISION)
