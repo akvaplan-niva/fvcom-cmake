@@ -321,6 +321,7 @@ option(ENABLE_ICEDRAFTMORPHY "Enable the ICEDRAFTMORPHY interface" OFF)
 option(ENABLE_FVCOM_API "Enable the FVCOM_API  interface" OFF)
 option(ENABLE_FISOC_DRAFT "Enable the FISOC DRAFT  interface" OFF)
 option(ENABLE_FISOC_DDDT  "Enable the FISOC DDDT  interface" OFF)
+option(ENABLE_FISOC_DSDT  "Enable the FISOC DSDT  interface" OFF)
 #-------------------------------------------------------------------------
 #       TVD HORIZONATL ADVECTION
 #-------------------------------------------------------------------------
@@ -353,9 +354,14 @@ if(ENABLE_FISOC_DRAFT)
      add_definitions(-DFISOC_DRAFT)
 endif()
 
-if(ENABLE_FISCO_DDDT)
+if(ENABLE_FISOC_DDDT)
      add_definitions(-DFISOC_DDDT)
 endif()
+
+if(ENABLE_FISOC_DSDT)
+     add_definitions(-DFISOC_DSDT)
+endif()
+
 
 if(ENABLE_DOUBLE_PRECISION)
     add_definitions(-DDOUBLE_PRECISION)
