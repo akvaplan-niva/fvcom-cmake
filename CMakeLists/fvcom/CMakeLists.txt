@@ -235,7 +235,7 @@ add_library(fvcom SHARED
     ${COBJS}
     )
 
-add_executable(fvcom.bin ${srcdir}/fvcom_driver.F)
+add_executable(fvcom.bin ${srcdir}/fvcom.F)
 
 if (ENABLE_GOTM)
     set (GOTM_LIBS
