@@ -312,6 +312,7 @@ option(ENABLE_FABM "FABM" OFF)
 # Dynamic/Thermodynamic IceShelf
 #---------------------------------------------------------
 option(ENABLE_ICESHELF "Enable the ICESHELF interface" OFF)
+option(ENABLE_ICESHELF "Enable the DEADICESHELF interface" OFF)
 option(ENABLE_ISOMIP "Enable the ISOMIP interface" OFF)
 option(ENABLE_ICEDRAFTMORPHY "Enable the ICEDRAFTMORPHY interface" OFF)
 
@@ -335,6 +336,10 @@ include(ConfigCompilerFlags)
 # Definitions and setting for each option
  if(ENABLE_ICESHELF)
      add_definitions(-DICESHELF)
+ endif()
+
+if(ENABLE_DEADICESHELF)
+     add_definitions(-DDEADICESHELF)
  endif()
 
  if(ENABLE_ISOMIP)
