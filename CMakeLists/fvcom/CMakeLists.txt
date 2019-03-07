@@ -98,6 +98,10 @@ if (ENABLE_TVD)
     set (MODS ${MODS} ${srcdir}/mod_tvd.F)
 endif()
 
+if (ENABLE_PLUME_CALCULATED)
+   set (MODS ${MODS} ${srcdir}/mod_plume.F)
+endif()
+
 if (ENABLE_HEATING_CALCULATED)
     set (MODS ${MODS} ${srcdir}/mod_heatflux.F)
 endif()

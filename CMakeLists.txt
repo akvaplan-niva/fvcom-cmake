@@ -309,7 +309,7 @@ option(ENABLE_TVD "TVD" OFF)
 #      PLUME MODEL
 #-----------------------------------------------------------------------
 option(ENABLE_PLUME "PLUME" OFF)
-option(ENABLE_PLUM_CALCULATED "PLUME_CALCULATED" OFF)
+option(ENABLE_PLUME_CALCULATED "PLUME_CALCULATED" OFF)
 
 #-------------------------------------------------------------------------
 #       OBSICE OBSERVED ICE COVER
