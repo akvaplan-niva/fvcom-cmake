@@ -305,6 +305,12 @@ option(ENABLE_TURBINES "TURBINES" OFF)
 
 option(ENABLE_TVD "TVD" OFF)
 
+#------------------------------------------------------------------------
+#      PLUME MODEL
+#-----------------------------------------------------------------------
+option(ENABLE_PLUME "PLUME" OFF)
+option(ENABLE_PLUM_CALCULATED "PLUME_CALCULATED" OFF)
+
 #-------------------------------------------------------------------------
 #       OBSICE OBSERVED ICE COVER
 #-------------------------------------------------------------------------
@@ -570,6 +576,15 @@ endif()
 if(ENABLE_TVD)
     add_definitions(-DTVD)
 endif()
+
+if(ENABLE_PLUME)
+   add_definitions(-DPLUME)
+endif()
+
+if(ENABLE_PLUME_CALCULATED)
+   add_definitions(-DPLUME_CALCULATED)
+endif()
+
 
 if(ENABLE_OBSICE)
     add_definitions(-DOBSICE)
