@@ -1,5 +1,7 @@
 set (srcdir ${FVCOM_ROOT}/FVCOM_source)
 set (MODS
+#${srcdir}/coare40vn.F
+#${srcdir}/coare26z.F
 ${srcdir}/mod_sparse_timeseries.F
 ${srcdir}/mod_prec.F
 ${srcdir}/sinter.F
