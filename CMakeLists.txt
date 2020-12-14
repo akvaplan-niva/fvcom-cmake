@@ -267,6 +267,12 @@ option(ENABLE_THIN_DAM "THIN_DAM" OFF)
 option(ENABLE_TVD "TVD" OFF)
 
 #--------------------------------------------------------------------------
+#        ICENORKYST - SIMPLIFIED 1D ICE MODEL
+#--------------------------------------------------------------------------
+
+option(ENABLE_ICENORKYST "ICENORKYST" OFF)
+
+#--------------------------------------------------------------------------
 #        PWP MIXED LAYER MODEL:
 #--------------------------------------------------------------------------
 
@@ -522,6 +528,11 @@ endif()
 if(ENABLE_TVD)
     add_definitions(-DTVD)
 endif()
+
+if(ENABLE_ICENORKYST)
+    add_definitions(-DICENORKYST)
+endif()
+
 
 if(ENABLE_PWP)
     add_definitions(-DPWP)
