@@ -319,6 +319,7 @@ option(ENABLE_ICEDRAFTMORPHY "Enable the ICEDRAFTMORPHY interface" OFF)
 # Dynamic/Thermodynamic IceNudge
 #---------------------------------------------------------
 option(ENABLE_ICENUDGE "Enable the ICENUDGE interface" OFF)
+option(ENABLE_ICENUDGE_DIAGNOSIS "Enable the ICENUDGE DIAGNOSIS interface" OFF)
 
 #-----------------------------------------------------------------------
 #  For FISOC coupling
@@ -371,6 +372,9 @@ if(ENABLE_ICENUDGE)
      add_definitions(-DICENUDGE)
 endif()
 
+if(ENABLE_ICENUDGE_DIAGNOSIS)
+     add_definitions(-DICENUDGE_DIAGNOSIS)
+endif()
 
 if(ENABLE_DOUBLE_PRECISION)
     add_definitions(-DDOUBLE_PRECISION)
