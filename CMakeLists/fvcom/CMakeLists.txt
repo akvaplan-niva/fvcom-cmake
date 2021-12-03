@@ -82,6 +82,7 @@ ${srcdir}/mod_enkf_obs.F
 ${srcdir}/mod_enkfassim.F
 ${srcdir}/mod_assim.F
 ${srcdir}/mod_nesting.F
+${srcdir}/mod_esmf_nesting.F
 ${srcdir}/mod_visit.F
 ${srcdir}/mod_plbc.F
 ${srcdir}/mod_dam.F
