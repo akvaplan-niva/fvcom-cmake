@@ -273,6 +273,12 @@ option(ENABLE_TVD "TVD" OFF)
 option(ENABLE_ICENORKYST "ICENORKYST" OFF)
 
 #--------------------------------------------------------------------------
+#        NO  VEL NESTING - NESTING WITHOUT VELOCITY
+#--------------------------------------------------------------------------
+
+option(ENABLE_NOVELNESTING "NOVELNESTING" OFF)
+
+#--------------------------------------------------------------------------
 #        PWP MIXED LAYER MODEL:
 #--------------------------------------------------------------------------
 
@@ -531,6 +537,10 @@ endif()
 
 if(ENABLE_ICENORKYST)
     add_definitions(-DICENORKYST)
+endif()
+
+if(ENABLE_NOVELNESTING)
+    add_definitions(-DNOVELNESTING)
 endif()
 
 
