@@ -13,7 +13,7 @@ most likely have to be edited, and new source files added.
 
 Example use
 ----
-- Copy the file `fv3_new_open` to your /home/user/fvcom/run folder
+- Copy the file `fv3_new_open` to your `/home/user/fvcom/run` folder
 - Create a `experiment` folder called *something* based on the uk-fvcom source code
 ```bash
 ./fv3_new_open experiment uk-fvcom
@@ -23,4 +23,4 @@ Example use
 ./fv3_new_open experiment uk-fvcom rebuild
 ```
 - Configure your experiment in CMake, `cd ./experiment/build` and `ccmake .`. Configure (c) 2 times, and generate 1 time (g).
-- Compile using: `FC=mpifort CC=mpicc CXX=mpicpc make`
+- Compile using: `FC=mpifort CC=mpicc CXX=mpicpc make` (i have made an alias called fmake for this operation)
