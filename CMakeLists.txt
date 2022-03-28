@@ -310,12 +310,6 @@ option(ENABLE_DEVELOP5 "DEVELOP5" OFF)
 option(ENABLE_TURBINES "TURBINES" OFF)
 
 #-------------------------------------------------------------------------
-<<<<<<< HEAD
-#       SALT PRECIPITATION
-#-------------------------------------------------------------------------
-
-option(ENABLE_SALTLAKE "SALTLAKE" OFF)
-=======
 #       TVD HORIZONTAL ADVECTION
 #-------------------------------------------------------------------------
 
@@ -339,7 +333,6 @@ option(ENABLE_OBSICE "OBSICE" OFF)
 #-------------------------------------------------------------------------
 
 option(ENABLE_OBSICE "OBSICE" OFF)
->>>>>>> master
 
 option(ENABLE_FABM "FABM" OFF)
 
@@ -596,8 +589,6 @@ if(ENABLE_TURBINES)
     add_definitions(-DTURBINES)
 endif()
 
-<<<<<<< HEAD
-=======
 if(ENABLE_TVD)
     add_definitions(-DTVD)
 endif()
@@ -614,7 +605,6 @@ if(ENABLE_OBSICE)
     add_definitions(-DOBSICE)
 endif()
 
->>>>>>> master
 if(ENABLE_SALTLAKE)
     add_definitions(-DSALTLAKE)
 endif()
