@@ -1,7 +1,10 @@
 set (srcdir ${FVCOM_ROOT}/FVCOM_source)
 set (MODS
+<<<<<<< HEAD
 #${srcdir}/coare40vn.F
 #${srcdir}/coare26z.F
+=======
+>>>>>>> master
 ${srcdir}/mod_sparse_timeseries.F
 ${srcdir}/mod_prec.F
 ${srcdir}/sinter.F
@@ -98,6 +101,18 @@ if (ENABLE_TURBINES)
     set (MODS ${MODS} ${srcdir}/mod_turbines.F)
 endif()
 
+<<<<<<< HEAD
+=======
+if (ENABLE_TVD)
+    set (MODS ${MODS} ${srcdir}/mod_tvd.F)
+endif()
+
+if (ENABLE_PLUME)
+   set (MODS ${MODS} ${srcdir}/mod_plume.F)
+   set (MODS ${MODS} ${srcdir}/mod_plume_grid.F)
+endif()
+
+>>>>>>> master
 if (ENABLE_HEATING_CALCULATED)
     set (MODS ${MODS} ${srcdir}/mod_heatflux.F)
 endif()
@@ -266,7 +281,10 @@ target_link_libraries(fvcom.bin
 if(ENABLE_FABM)
   target_include_directories(fvcom PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/fabm/modules)
   target_link_libraries(fvcom fabm)
+<<<<<<< HEAD
   target_include_directories(fvcom PRIVATE $<TARGET_PROPERTY:yaml,INTERFACE_INCLUDE_DIRECTORIES>)
+=======
+>>>>>>> master
 endif()
 
 install(TARGETS fvcom.bin fvcom
