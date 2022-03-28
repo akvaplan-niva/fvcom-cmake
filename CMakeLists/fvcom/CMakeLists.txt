@@ -1,7 +1,5 @@
 set (srcdir ${FVCOM_ROOT}/FVCOM_source)
 set (MODS
-#${srcdir}/coare40vn.F
-#${srcdir}/coare26z.F
 ${srcdir}/mod_sparse_timeseries.F
 ${srcdir}/mod_prec.F
 ${srcdir}/sinter.F
@@ -96,6 +94,15 @@ endif()
 
 if (ENABLE_TURBINES)
     set (MODS ${MODS} ${srcdir}/mod_turbines.F)
+endif()
+
+if (ENABLE_TVD)
+    set (MODS ${MODS} ${srcdir}/mod_tvd.F)
+endif()
+
+if (ENABLE_PLUME)
+   set (MODS ${MODS} ${srcdir}/mod_plume.F)
+   set (MODS ${MODS} ${srcdir}/mod_plume_grid.F)
 endif()
 
 if (ENABLE_HEATING_CALCULATED)

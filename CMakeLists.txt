@@ -45,7 +45,7 @@ option(ENABLE_SPHERICAL "SPHERICAL" OFF)
 #                           UNCOMMENT TO INCLUDE FLOODYING/DRYING
 #--------------------------------------------------------------------------
 
-option(ENABLE_WET_DRY "WET_DRY" ON)
+option(ENABLE_WET_DRY "WET_DRY" OFF)
 
 #--------------------------------------------------------------------------
 #        MULTI_PROCESSOR    INCLUDES PARALLELIZATION WITH MPI
@@ -290,7 +290,7 @@ option(ENABLE_LIMITER_VER_ADV "LIMITER_VER_ADV" OFF)
 #        If your PETSc is 2.3.2 or older, uncomment this flag
 #--------------------------------------------------------------------------
 
-option(ENABLE_OLD_PETSC "OLD_PETSC" ON)
+option(ENABLE_OLD_PETSC "OLD_PETSC" OFF)
 
 #--------------------------------------------------------------------------
 #        DEVELOPMENT FLAGS
@@ -310,10 +310,36 @@ option(ENABLE_DEVELOP5 "DEVELOP5" OFF)
 option(ENABLE_TURBINES "TURBINES" OFF)
 
 #-------------------------------------------------------------------------
+<<<<<<< HEAD
 #       SALT PRECIPITATION
 #-------------------------------------------------------------------------
 
 option(ENABLE_SALTLAKE "SALTLAKE" OFF)
+=======
+#       TVD HORIZONTAL ADVECTION
+#-------------------------------------------------------------------------
+
+option(ENABLE_TVD "TVD" OFF)
+
+#-------------------------------------------------------------------------
+#   PLUME - NON HYDROSTATIC RISING FLUID STREAM PARAMETRIZATION
+#-------------------------------------------------------------------------
+option(ENABLE_PLUME "PLUME" OFF)
+option(ENABLE_PLUME_CALCULATED "PLUME_CALCULATED" OFF)
+
+
+#-------------------------------------------------------------------------
+#       OBSICE OBSERVED ICE COVER
+#-------------------------------------------------------------------------
+
+option(ENABLE_OBSICE "OBSICE" OFF)
+
+#-------------------------------------------------------------------------
+#       SALT PRECIPITATION
+#-------------------------------------------------------------------------
+
+option(ENABLE_OBSICE "OBSICE" OFF)
+>>>>>>> master
 
 option(ENABLE_FABM "FABM" OFF)
 
@@ -570,6 +596,25 @@ if(ENABLE_TURBINES)
     add_definitions(-DTURBINES)
 endif()
 
+<<<<<<< HEAD
+=======
+if(ENABLE_TVD)
+    add_definitions(-DTVD)
+endif()
+
+if (ENABLE_PLUME)
+    add_definitions(-DPLUME)
+endif()
+
+if (ENABLE_PLUME_CALCULATED)
+    add_definitions(-DPLUME_CALCULATED)
+endif()
+
+if(ENABLE_OBSICE)
+    add_definitions(-DOBSICE)
+endif()
+
+>>>>>>> master
 if(ENABLE_SALTLAKE)
     add_definitions(-DSALTLAKE)
 endif()
