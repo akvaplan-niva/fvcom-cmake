@@ -185,6 +185,8 @@ option(ENABLE_DYE_RELEASE "DYE_RELEASE" OFF)
 #--------------------------------------------------------------------------
 
 option(ENABLE_SEDIMENT "SEDIMENT" OFF)
+option(ENABLE_ORIG_SED "ORIG_SED" OFF)
+option(ENABLE_CSTMS_SED "CSTMS_SED" OFF)
 option(ENABLE_OFFLINE_SEDIMENT "OFFLINE_SEDIMENT" OFF)
 option(ENABLE_RRKF "RRKF" OFF)
 option(ENABLE_ENKF "ENKF" OFF)
@@ -316,12 +318,11 @@ option(ENABLE_DEVELOP5 "DEVELOP5" OFF)
 option(ENABLE_TURBINES "TURBINES" OFF)
 
 #-------------------------------------------------------------------------
-<<<<<<< HEAD
 #       SALT PRECIPITATION
 #-------------------------------------------------------------------------
 
 option(ENABLE_SALTLAKE "SALTLAKE" OFF)
-=======
+
 #       TVD HORIZONTAL ADVECTION
 #-------------------------------------------------------------------------
 
@@ -333,6 +334,15 @@ option(ENABLE_TVD "TVD" OFF)
 option(ENABLE_PLUME "PLUME" OFF)
 option(ENABLE_PLUME_CALCULATED "PLUME_CALCULATED" OFF)
 
+#-------------------------------------------------------------------------
+#   PUMP - WATER TAKEIN FOR COASTAL APPLICATIONS
+#-------------------------------------------------------------------------
+option(ENABLE_PUMP "PUMP" OFF)
+
+#-------------------------------------------------------------------------
+#   COOLING_WATER - PUMPED WATER FOR COOLING AND DISCHARGE AFTERWARDS
+#-------------------------------------------------------------------------
+option(ENABLE_COOLING_WATER "COOLING_WATER" OFF)
 
 #-------------------------------------------------------------------------
 #       OBSICE OBSERVED ICE COVER
@@ -345,7 +355,6 @@ option(ENABLE_OBSICE "OBSICE" OFF)
 #-------------------------------------------------------------------------
 
 option(ENABLE_OBSICE "OBSICE" OFF)
->>>>>>> master
 
 option(ENABLE_FABM "FABM" OFF)
 
@@ -468,6 +477,14 @@ endif()
 
 if(ENABLE_SEDIMENT)
     add_definitions(-DSEDIMENT)
+endif()
+
+if(ENABLE_ORIG_SED)
+    add_definitions(-DORIG_SED)
+endif()
+
+if(ENABLE_CSTMS_SED)
+    add_definitions(-DCSTMS_SED)
 endif()
 
 if(ENABLE_OFFLINE_SEDIMENT)
@@ -606,8 +623,6 @@ if(ENABLE_TURBINES)
     add_definitions(-DTURBINES)
 endif()
 
-<<<<<<< HEAD
-=======
 if(ENABLE_TVD)
     add_definitions(-DTVD)
 endif()
@@ -620,11 +635,19 @@ if (ENABLE_PLUME_CALCULATED)
     add_definitions(-DPLUME_CALCULATED)
 endif()
 
+if (ENABLE_PUMP)
+    add_definitions(-DPUMP)
+endif()
+
+if (ENABLE_COOLING_WATER)
+    add_definitions(-DCOOLING_WATER)
+endif()
+
+
 if(ENABLE_OBSICE)
     add_definitions(-DOBSICE)
 endif()
 
->>>>>>> master
 if(ENABLE_SALTLAKE)
     add_definitions(-DSALTLAKE)
 endif()
