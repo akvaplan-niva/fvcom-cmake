@@ -328,6 +328,12 @@ option(ENABLE_FVCOM_API "Enable the FVCOM_API  interface" OFF)
 option(ENABLE_FISOC_DRAFT "Enable the FISOC DRAFT  interface" OFF)
 option(ENABLE_FISOC_DDDT  "Enable the FISOC DDDT  interface" OFF)
 option(ENABLE_FISOC_DSDT  "Enable the FISOC DSDT  interface" OFF)
+
+#----------------------------------------------------------------------
+# For FAKE ICE DRAFT
+#--------------------------------------------------------------------
+option(ENABLE_FAKEICEDRAFT "Enable the FAKEICEDRAFT interface" OFF)
+
 #-------------------------------------------------------------------------
 #       TVD HORIZONATL ADVECTION
 #-------------------------------------------------------------------------
@@ -367,6 +373,11 @@ endif()
 if(ENABLE_FISOC_DSDT)
      add_definitions(-DFISOC_DSDT)
 endif()
+
+if(ENABLE_FAKEICEDRAFT)
+     add_definitions(-DFAKEICEDRAFT)
+endif()
+
 
 if(ENABLE_ICENUDGE)
      add_definitions(-DICENUDGE)
