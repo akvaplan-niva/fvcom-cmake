@@ -109,6 +109,15 @@ if (ENABLE_PLUME)
    set (MODS ${MODS} ${srcdir}/mod_plume_grid.F)
 endif()
 
+if (ENABLE_VEGETATION)
+set (MODS ${MODS} ${srcdir}/mod_vegetation.F)
+endif ()
+
+if (ENABLE_STRUCTURE)
+set (MODS ${MODS} ${srcdir}/tidal_turbine.F)
+endif ()
+
+
 if (ENABLE_HEATING_CALCULATED)
     set (MODS ${MODS} ${srcdir}/mod_heatflux.F)
 endif()

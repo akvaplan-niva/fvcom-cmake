@@ -345,6 +345,17 @@ option(ENABLE_PUMP "PUMP" OFF)
 option(ENABLE_COOLING_WATER "COOLING_WATER" OFF)
 
 #-------------------------------------------------------------------------
+#   VEGETATION - VEGETATION MODULE AS A MOMENTUM and TURBULENCE SINK
+#-------------------------------------------------------------------------
+option(ENABLE_VEGETATION "VEGETATION" OFF)
+
+#-------------------------------------------------------------------------
+#   STRUCTURE - STRUCTURE AS A MOMENTUM and TURBULENCE SINK
+#-------------------------------------------------------------------------
+option(ENABLE_STRUCTURE "STRUCTURE" OFF)
+
+
+#-------------------------------------------------------------------------
 #       OBSICE OBSERVED ICE COVER
 #-------------------------------------------------------------------------
 
@@ -641,6 +652,15 @@ endif()
 
 if (ENABLE_COOLING_WATER)
     add_definitions(-DCOOLING_WATER)
+endif()
+
+if (ENABLE_VEGETATION)
+    add_definitions(-DVEGETATION)
+endif()
+
+
+if (ENABLE_STRUCTURE)
+    add_definitions(-DSTRUCTURE)
 endif()
 
 
