@@ -117,13 +117,12 @@ if (ENABLE_STRUCTURE)
 set (MODS ${MODS} ${srcdir}/tidal_turbine.F)
 endif ()
 
-
 if (ENABLE_HEATING_CALCULATED)
     set (MODS ${MODS} ${srcdir}/mod_heatflux.F)
 endif()
 
 if (ENABLE_FABM)
-    find_path(FABM_BASE src/fabm.F90 DOC "Path to FABM source directory." HINTS ~/fabm-git)
+    find_path(FABM_BASE src/fabm.F90 DOC "Path to FABM source directory." HINTS ~/fabm)
     set(FABM_FORCED_HOST fvcom)
     set(CMAKE_POSITION_INDEPENDENT_CODE ON)
     if(ENABLE_DOUBLE_PRECISION)
@@ -287,7 +286,6 @@ if(ENABLE_FABM)
   target_include_directories(fvcom PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/fabm/modules)
   target_link_libraries(fvcom fabm)
   target_include_directories(fvcom PRIVATE $<TARGET_PROPERTY:yaml,INTERFACE_INCLUDE_DIRECTORIES>)
-
 endif()
 
 install(TARGETS fvcom.bin fvcom

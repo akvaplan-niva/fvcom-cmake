@@ -322,7 +322,6 @@ option(ENABLE_TURBINES "TURBINES" OFF)
 #-------------------------------------------------------------------------
 
 option(ENABLE_SALTLAKE "SALTLAKE" OFF)
-
 #       TVD HORIZONTAL ADVECTION
 #-------------------------------------------------------------------------
 
