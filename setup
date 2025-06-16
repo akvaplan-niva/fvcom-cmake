@@ -8,7 +8,6 @@
 
 import os
 import sys
-import string
 import re
 import subprocess
 
@@ -191,7 +190,7 @@ def check_cmake_exists():
             shell=True,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE)
-    if not ('cmake version' in p.communicate()[0]):
+    if not ('cmake version' in p.communicate()[0].decode('utf-8')):
         print('   This code is built using CMake')
         print('')
         print('   CMake is not found')
@@ -314,7 +313,7 @@ def setup_build_path(build_path, only_show_command):
                 print('                      or force configuration with --force')
                 sys.exit()
     else:
-        os.makedirs(build_path, 0755)
+        os.makedirs(build_path, 0o755)
 
 def run_cmake(command, build_path):
     topdir = os.getcwd()
@@ -337,7 +336,7 @@ def main():
     command = gen_cmake_command()
     status = run_cmake(command, build_path)
 
-    if not 'Configuring incomplete' in status:
+    if not b'Configuring incomplete' in status:
         save_setup_command(sys.argv, build_path)
         print_build_help(build_path)
 
@@ -347,7 +346,7 @@ def configure_host():
         host = args.host
     else:
         u = os.uname()
-        host = string.join(u)
+        host = ''.join(u)
     msg = None
     # Generic systems
     if re.search('ubuntu', host, re.I):
@@ -362,7 +361,7 @@ def configure_host():
     if msg is None:
         return False
     if not args.show:
-        print msg
+        print(msg)
     return True
 
 def configure_default_compilers():
