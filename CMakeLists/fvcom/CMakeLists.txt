@@ -66,7 +66,6 @@ ${srcdir}/mod_gotm.F
 ${srcdir}/mod_balance_2d.F
 ${srcdir}/mod_tridiag.F
 ${srcdir}/mod_tvd.F
-${srcdir}/mod_icenorkyst.F
 ${srcdir}/mod_scal.F
 ${srcdir}/mod_meanflow.F
 ${srcdir}/mod_obcs2.F
@@ -90,6 +89,8 @@ ${srcdir}/mod_plbc.F
 ${srcdir}/mod_dam.F
 ${srcdir}/mod_station_timeseries.F
 ${srcdir}/mod_boundschk.F
+${srcdir}/mod_mld_rho.F
+${srcdir}/mod_heatflux_sediment.F
     )
 
 if (ENABLE_DYE_RELEASE)
@@ -196,9 +197,13 @@ ${srcdir}/fct_q2l.F
 ${srcdir}/vdif_q.F
 ${srcdir}/adv_t.F
 ${srcdir}/adv_s.F
+${srcdir}/adv_s_rk.F
+${srcdir}/adv_uv_edge_gcn_rk.F
+${srcdir}/adv_t_rk.F
+${srcdir}/adv_q_rk.F
 ${srcdir}/fct_t.F
 ${srcdir}/vdif_ts.F
-${srcdir}/vdif_ts_gom.F
+#${srcdir}/vdif_ts_gom.F
 ${srcdir}/fct_s.F
 ${srcdir}/bcond_ts.F
 ${srcdir}/adjust_ts.F
@@ -251,6 +256,21 @@ add_library(fvcom SHARED
     ${BIOGEN}
     ${COBJS}
     )
+
+# Force FREE form for all .F sources (CMake otherwise assumes FIXED for .F)
+foreach(src
+  ${MODS} ${MODS_W} ${MAIN} ${MAIN_W} ${BIOGEN}
+)
+  get_filename_component(ext "${src}" EXT)
+  if(ext STREQUAL ".F")
+    set_source_files_properties(${src} PROPERTIES Fortran_FORMAT FREE)
+  endif()
+endforeach()
+
+# Ensure gfortran gets the flags after any per-source defaults CMake adds
+target_compile_options(fvcom PRIVATE
+  $<$<COMPILE_LANGUAGE:Fortran>:-ffree-form -ffree-line-length-none -cpp>
+)
 
 add_executable(fvcom.bin ${srcdir}/fvcom.F)
 
