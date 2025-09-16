@@ -107,6 +107,8 @@ if (INTERNAL_FPROJ)
             F77=${CMAKE_Fortran_COMPILER}
             F90=${CMAKE_Fortran_COMPILER}
             FC=${CMAKE_Fortran_COMPILER}
+            CFLAGS=-Df2cFortran
+            CPPFLAGS=-Df2cFortran
             --with-proj4=${instdir}/proj
             --prefix=${instdir}/${extname}
         ${CMAKE_SOURCE_DIR}/libs/${extname}-patch.sh
