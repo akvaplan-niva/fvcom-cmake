@@ -1,0 +1,24 @@
+module purge
+module load CMake/3.18.4
+module load netCDF/4.9.2-gompi-2023a
+module load netCDF-Fortran/4.6.1-gompi-2023a
+module load PETSc/3.20.3-foss-2023a
+
+
+#cd /cluster/home/fisa47/compile/EXP
+mkdir -p build && cd build
+
+# !! ADJUST PATH AS NEEDED to fvcom-cmake !!
+FC=mpif90 CC=mpicc CXX=mpicxx \
+cmake -S /cluster/home/fisa47/compile/fvcom-cmake \
+      -DENABLE_MPI=ON \
+      -DENABLE_OPENMP=OFF \
+      -DENABLE_PETSC=ON \
+      -DNETCDF_DIR=$EBROOTNETCDF \
+      -DNETCDF_F90_ROOT=$EBROOTNETCDFMINFORTRAN \
+      -DPETSC_DIR=$EBROOTPETSC \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_FLAGS="-Df2cFortran" \
+      -DCMAKE_CXX_FLAGS="-Df2cFortran" \
+      -DCMAKE_Fortran_FLAGS="-O3 -g -fallow-argument-mismatch -ffree-form -ffree-line-length-none -cpp -DGFORTRAN -DICENUDGE"
+make -j 1
