@@ -682,7 +682,7 @@ if (NOT FVCOM_ROOT)
     set (FVCOM_ROOT ${CMAKE_SOURCE_DIR}/src)
 endif()
 
-if (NOT EXISTS ${FVCOM_ROOT}/FVCOM_source/libs/fproj.tgz)
+if (NOT EXISTS ${FVCOM_ROOT}/src/libs/fproj.tgz)
     file(DOWNLOAD http://source.uit.no/files/fvcom-suppl-3.6.1.tgz
         ${FVCOM_ROOT}/fvcom-suppl-3.6.1.tgz
         )

@@ -1,4 +1,4 @@
-set (srcdir ${FVCOM_ROOT}/FVCOM_source)
+set (srcdir ${FVCOM_ROOT}/src)
 set (MODS
 #${srcdir}/coare40vn.F
 #${srcdir}/coare26z.F
