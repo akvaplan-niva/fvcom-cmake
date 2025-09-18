@@ -1,7 +1,7 @@
 set (srcdir ${FVCOM_ROOT}/src)
 set (MODS
-#${srcdir}/coare40vn.F
-#${srcdir}/coare26z.F
+${srcdir}/coare40vn.F
+${srcdir}/coare26z.F
 ${srcdir}/mod_sparse_timeseries.F
 ${srcdir}/mod_prec.F
 ${srcdir}/sinter.F
@@ -92,6 +92,7 @@ ${srcdir}/mod_boundschk.F
 ${srcdir}/mod_mld_rho.F
 ${srcdir}/mod_heatflux_sediment.F
 ${srcdir}/mod_isf.F
+${srcdir}/mod_icenudge.F
     )
 
 if (ENABLE_DYE_RELEASE)
