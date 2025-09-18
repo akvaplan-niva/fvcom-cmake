@@ -5,20 +5,33 @@ module load netCDF-Fortran/4.6.1-gompi-2023a
 module load PETSc/3.20.3-foss-2023a
 
 
-#cd /cluster/home/fisa47/compile/EXP
-mkdir -p build && cd build
-
-# !! ADJUST PATH AS NEEDED to fvcom-cmake !!
 FC=mpif90 CC=mpicc CXX=mpicxx \
-cmake -S /cluster/home/fisa47/compile/fvcom-cmake \
+cmake -S /cluster/home/fisa47/compile/fvcom-cmake  -B build \
+      -DCMAKE_VERBOSE_MAKEFILE=ON \
       -DENABLE_MPI=ON \
+      -DENABLE_MPDATA=ON \
+      -DENABLE_MULTIPROCESSOR=ON \
       -DENABLE_OPENMP=OFF \
-      -DENABLE_PETSC=ON \
-      -DNETCDF_DIR=$EBROOTNETCDF \
-      -DNETCDF_F90_ROOT=$EBROOTNETCDFMINFORTRAN \
-      -DPETSC_DIR=$EBROOTPETSC \
-      -DCMAKE_BUILD_TYPE=Release \
+      -DENABLE_PETSC_C=ON \
+      -DENABLE_GCN=ON \
+      -DENABLE_LIMITED_NO=ON \
+      -DENABLE_TVD=ON \
+      -DINTERNAL_PROJ=ON \
+      -DINTERNAL_FPROJ=ON \
+      -DINTERNAL_JULIAN=ON \
+      -DINTERNAL_METIS=ON \
+      -DENABLE_DOUBLE_PRECISION=ON \
+      -DENABLE_HEATING_CALCULATED=ON \
+      -DENABLE_ICENUDGE=ON \
+      -DENABLE_ICENUDGE_DIAGNOSIS=ON \
+      -DENABLE_HEATING_CALCULATED=ON \
+      -DENABLE_ICESHELF=ON \
+      -DNETCDF_DIR="$EBROOTNETCDF" \
+      -DNETCDF_F90_ROOT="$EBROOTNETCDFMINFORTRAN" \
+      -DPETSC_DIR="$EBROOTPETSC" \
       -DCMAKE_C_FLAGS="-Df2cFortran" \
       -DCMAKE_CXX_FLAGS="-Df2cFortran" \
-      -DCMAKE_Fortran_FLAGS="-O3 -g -fallow-argument-mismatch -ffree-form -ffree-line-length-none -cpp -DGFORTRAN -DICENUDGE"
-make -j 1
+      -DCMAKE_Fortran_FLAGS="-O3 -g -fallow-argument-mismatch -ffree-form -ffree-line-length-none -cpp -DGFORTRAN"
+
+# Build (verbose)
+cmake --build build -- -j1 VERBOSE=1
