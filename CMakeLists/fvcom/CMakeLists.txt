@@ -91,6 +91,7 @@ ${srcdir}/mod_station_timeseries.F
 ${srcdir}/mod_boundschk.F
 ${srcdir}/mod_mld_rho.F
 ${srcdir}/mod_heatflux_sediment.F
+${srcdir}/mod_isf.F
     )
 
 if (ENABLE_DYE_RELEASE)
