@@ -97,6 +97,12 @@ option(ENABLE_LIMITED_1 "LIMITED_1" OFF)
 option(ENABLE_LIMITED_2 "LIMITED_2" OFF)
 
 #--------------------------------------------------------------------------
+#  PETSC_C for Semi-Implicit
+#--------------------------------------------------------------------------
+
+option(ENABLE_PETSC_C "Enable PETSc support (adds -DPETSC_C and links PETSc_c)" OFF)
+
+#--------------------------------------------------------------------------
 #  Semi-Implicit time stepping method
 #--------------------------------------------------------------------------
 
@@ -208,6 +214,14 @@ option(ENABLE_BioGen "BioGen" OFF)
 #--------------------------------------------------------------------------
 
 option(ENABLE_ICE "ICE" OFF)
+
+#--------------------------------------------------------------------------
+#         ICENUDGE and ICESHELF                     
+#--------------------------------------------------------------------------
+
+option(ENABLE_ICENUDGE              "Enable ICENUDGE (adds -DICENUDGE)" OFF)
+option(ENABLE_ICENUDGE_DIAGNOSIS    "Enable ICENUDGE diagnostics (adds -DICENUDGE_DIAGNOSIS)" OFF)
+option(ENABLE_ICESHELF              "Enable ice-shelf (adds -DICESHELF)" OFF)
 
 #--------------------------------------------------------------------------
 #         CALCULATE THE NET HEAT FLUX IN MODEL                           
@@ -422,6 +436,21 @@ if(ENABLE_LIMITED_2)
     set(ENABLE_LIMITED_1 OFF)
 endif()
 
+# Allow passing PETSC_DIR/PETSC_ARCH as CMake vars (mapped to env for FindPETSc)
+if(DEFINED PETSC_DIR AND NOT DEFINED ENV{PETSC_DIR})
+  set(ENV{PETSC_DIR} "${PETSC_DIR}")
+endif()
+if(DEFINED PETSC_ARCH AND NOT DEFINED ENV{PETSC_ARCH})
+  set(ENV{PETSC_ARCH} "${PETSC_ARCH}")
+endif()
+
+if(ENABLE_PETSC_C)
+#  find_package(PETSc REQUIRED)
+  add_definitions(-DPETSC)            # Fortran CPP: # if defined (PETSC)
+  include_directories(${PETSC_INCLUDES})
+  link_libraries(${PETSC_LIBRARIES})  # Link PETSc to all targets created after this
+endif()
+
 if(ENABLE_SEMI_IMPLICIT)
     add_definitions(-DSEMI_IMPLICIT)
 endif()
@@ -527,6 +556,18 @@ endif()
 
 if(ENABLE_ICE)
     add_definitions(-DICE)
+endif()
+
+if(ENABLE_ICENUDGE)
+  add_definitions(-DICENUDGE)
+endif()
+
+if(ENABLE_ICENUDGE_DIAGNOSIS)
+  add_definitions(-DICENUDGE_DIAGNOSIS)
+endif()
+
+if(ENABLE_ICESHELF)
+  add_definitions(-DICESHELF)
 endif()
 
 if(ENABLE_HEATING_CALCULATED)
