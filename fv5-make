@@ -31,7 +31,7 @@ cmake -S /cluster/home/fisa47/compile/fvcom-cmake  -B build \
       -DPETSC_DIR="$EBROOTPETSC" \
       -DCMAKE_C_FLAGS="-Df2cFortran" \
       -DCMAKE_CXX_FLAGS="-Df2cFortran" \
-      -DCMAKE_Fortran_FLAGS="-O3 -g -fallow-argument-mismatch -ffree-form -ffree-line-length-none -cpp -DGFORTRAN"
+      -DCMAKE_Fortran_FLAGS="-O3 -g -fallow-argument-mismatch -ffree-form -ffree-line-length-none -cpp"
 
 # Build (verbose)
 cmake --build build -- -j1 VERBOSE=1
