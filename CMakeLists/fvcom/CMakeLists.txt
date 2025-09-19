@@ -271,7 +271,7 @@ endforeach()
 
 # Ensure gfortran gets the flags after any per-source defaults CMake adds
 target_compile_options(fvcom PRIVATE
-  $<$<COMPILE_LANGUAGE:Fortran>:-ffree-form -ffree-line-length-none -cpp>
+  $<$<COMPILE_LANGUAGE:Fortran>:-O3 -ffree-form -ffree-line-length-none -fallow-argument-mismatch -cpp>
 )
 
 add_executable(fvcom.bin ${srcdir}/fvcom.F)
