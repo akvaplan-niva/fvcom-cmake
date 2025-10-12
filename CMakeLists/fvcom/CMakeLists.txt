@@ -91,9 +91,15 @@ ${srcdir}/mod_station_timeseries.F
 ${srcdir}/mod_boundschk.F
 ${srcdir}/mod_mld_rho.F
 ${srcdir}/mod_heatflux_sediment.F
-${srcdir}/mod_isf.F
-${srcdir}/mod_icenudge.F
     )
+
+if (ENABLE_ICENUDGE)
+   set (MODS ${MODS} ${srcdir}/mod_icenudge.F)
+endif()
+
+if (ENABLE_ICESHELF)
+   set (MODS ${MODS} ${srcdir}/mod_isf.F)
+endif()
 
 if (ENABLE_DYE_RELEASE)
     set (MODS ${MODS} ${srcdir}/mod_dye.F)
