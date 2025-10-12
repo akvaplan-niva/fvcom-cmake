@@ -1,12 +1,72 @@
-module purge
-module load CMake/3.18.4
-module load netCDF/4.9.2-gompi-2023a
-module load netCDF-Fortran/4.6.1-gompi-2023a
-module load PETSc/3.20.3-foss-2023a
+#!/bin/bash
+# usage: ./fv5-make <folder_name>
+# The structure will be:
+# ├── fvcom-cmake/          (source code)
+# │   └── fv5-make          (build script)
+# └── my_build_folder/      (output folder created by script)
+#     ├── fvcom             (binary)
+#     ├── fv5-make          (copy of build script)
+#     └── build.log         (build log file)
 
+# Check if folder name is provided
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <folder_name>"
+    echo "Example: $0 my_build_v1"
+    exit 1
+fi
+
+FOLDER_NAME=$1
+
+# Get the directory where this script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Create the output folder next to fvcom-cmake (in parent directory)
+OUTPUT_DIR="$SCRIPT_DIR/../$FOLDER_NAME"
+
+# Check if the folder exists and is not empty
+if [ -d "$OUTPUT_DIR" ]; then
+    if [ "$(ls -A "$OUTPUT_DIR")" ]; then
+        echo "=================================================="
+        echo "ERROR: Folder '$FOLDER_NAME' already exists and is not empty!"
+        echo "Location: $OUTPUT_DIR"
+        echo ""
+        echo "Please either:"
+        echo "  1. Choose a different folder name"
+        echo "  2. Remove or rename the existing folder"
+        echo "  3. Empty the folder contents"
+        echo "=================================================="
+        exit 1
+    else
+        echo "Using existing empty folder: $OUTPUT_DIR"
+    fi
+else
+    mkdir -p "$OUTPUT_DIR"
+    echo "Created new folder: $OUTPUT_DIR"
+fi
+
+# Create log file in the output directory
+LOG_FILE="$OUTPUT_DIR/build.log"
+
+# Function to run the rest of the script
+run_build() {
+    echo "=================================================="
+    echo "Build started at: $(date)"
+    echo "Output directory: $OUTPUT_DIR"
+    echo "Log file: $LOG_FILE"
+    echo "=================================================="
+    echo ""
+
+    module purge
+    module load CMake/3.18.4
+    module load netCDF/4.9.2-gompi-2023a
+    module load netCDF-Fortran/4.6.1-gompi-2023a
+    module load PETSc/3.20.3-foss-2023a
+
+    # Change to the fvcom-cmake directory
+    cd "$SCRIPT_DIR"
 
 FC=mpif90 CC=mpicc CXX=mpicxx \
-cmake -S /cluster/home/fisa47/compile/fvcom-cmake  -B build \
+cmake -S .  -B build \
       -DCMAKE_VERBOSE_MAKEFILE=ON \
       -DENABLE_MPI=ON \
       -DENABLE_MPDATA=ON \
@@ -35,3 +95,42 @@ cmake -S /cluster/home/fisa47/compile/fvcom-cmake  -B build \
 
 # Build (verbose)
 cmake --build build -- -j1 VERBOSE=1
+
+    # Check if build was successful
+    if [ $? -eq 0 ]; then
+        echo ""
+        echo "=================================================="
+        echo "Build successful! Copying binaries to $OUTPUT_DIR..."
+        echo "=================================================="
+        
+        # Copy built binaries
+        if [ -d "build/bin" ]; then
+            cp build/bin/* "$OUTPUT_DIR/"
+            echo "Copied binaries from build/bin/"
+        else
+            cp build/*[!.]* "$OUTPUT_DIR/" 2>/dev/null || echo "Warning: Could not find binaries to copy"
+        fi
+        
+        # Copy this script to the folder
+        cp "$0" "$OUTPUT_DIR/"
+        echo "Copied build script to $OUTPUT_DIR/"
+        
+        echo ""
+        echo "=================================================="
+        echo "Build completed at: $(date)"
+        echo "Done! Binary, build script, and log file saved to:"
+        echo "$OUTPUT_DIR/"
+        echo "=================================================="
+    else
+        echo ""
+        echo "=================================================="
+        echo "Build failed at: $(date)"
+        echo "Check log file for details: $LOG_FILE"
+        echo "=================================================="
+        exit 1
+    fi
+}
+
+# Run the build function and redirect all output to log file
+# Also display output to terminal using tee
+run_build 2>&1 | tee "$LOG_FILE"
