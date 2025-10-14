@@ -714,7 +714,7 @@ endif()
 
 if(ENABLE_FABM)
     add_definitions(-DFABM)
-    set(ENV{FABM_BASE} "${FABM_BASE}")
+    set(FABM_BASE "${FABM_BASE}")
 endif()
 
 include(ConfigProjectVersion)
