@@ -55,6 +55,25 @@ run_build() {
     echo "Log file: $LOG_FILE"
     echo "=================================================="
     echo ""
+    
+    # Check and display src symbolic link information
+    echo "=================================================="
+    echo "Please check source code information:"
+    if [ -L "$SCRIPT_DIR/src" ]; then
+        SRC_TARGET=$(readlink -f "$SCRIPT_DIR/src")
+        echo "SOURCE CODE is  src/ -> $SRC_TARGET"
+        if [ ! -d "$SRC_TARGET" ]; then
+            echo "  WARNING: Symbolic link target does not exist!"
+        fi
+    elif [ -d "$SCRIPT_DIR/src" ]; then
+        echo "  src/ is a regular directory (not a symbolic link)"
+    else
+        echo "  ERROR: src/ does not exist!"
+        echo "  Please create symbolic link: ln -s /path/to/FVCOM_source src"
+        exit 1
+    fi
+    echo "=================================================="
+    echo ""
 
     module purge
     module load CMake/3.18.4
