@@ -4,10 +4,19 @@ module load netCDF/4.9.2-gompi-2023a
 module load netCDF-Fortran/4.6.1-gompi-2023a
 module load PETSc/3.20.3-foss-2023a
 
+# Location of fabm
+export FABM_BASE=${HOME}/fvcom/compile/fabm/
+
+echo 'fabm located at '${FABM_BASE}'src'
 
 FC=mpif90 CC=mpicc CXX=mpicxx \
-cmake -S /cluster/home/fisa47/compile/fvcom-cmake  -B build \
+cmake -S /cluster/home/hes001/fvcom/compile/fvcom-cmake  -B build \
       -DCMAKE_VERBOSE_MAKEFILE=ON \
+      -DENABLE_FABM=ON \
+      -DENABLE_RIVER_FLOAT=ON \
+      -DENABLE_HEATING_CALCULATED=ON \
+      -DENABLE_TVD=ON \
+      -DENABLE_TWO_D_MODEL=OFF \
       -DENABLE_MPI=ON \
       -DENABLE_MPDATA=ON \
       -DENABLE_MULTIPROCESSOR=ON \
@@ -15,17 +24,14 @@ cmake -S /cluster/home/fisa47/compile/fvcom-cmake  -B build \
       -DENABLE_PETSC_C=ON \
       -DENABLE_GCN=ON \
       -DENABLE_LIMITED_NO=ON \
-      -DENABLE_TVD=ON \
       -DINTERNAL_PROJ=ON \
       -DINTERNAL_FPROJ=ON \
       -DINTERNAL_JULIAN=ON \
       -DINTERNAL_METIS=ON \
-      -DENABLE_DOUBLE_PRECISION=ON \
-      -DENABLE_HEATING_CALCULATED=ON \
-      -DENABLE_ICENUDGE=ON \
-      -DENABLE_ICENUDGE_DIAGNOSIS=ON \
-      -DENABLE_HEATING_CALCULATED=ON \
-      -DENABLE_ICESHELF=ON \
+      -DENABLE_DOUBLE_PRECISION=OFF \
+      -DENABLE_ICENUDGE=OFF \
+      -DENABLE_ICENUDGE_DIAGNOSIS=OFF \
+      -DENABLE_ICESHELF=OFF \
       -DNETCDF_DIR="$EBROOTNETCDF" \
       -DNETCDF_F90_ROOT="$EBROOTNETCDFMINFORTRAN" \
       -DPETSC_DIR="$EBROOTPETSC" \

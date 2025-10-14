@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.8)
+cmake_minimum_required(VERSION 3.18)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 project(FVCOM) 
@@ -714,6 +714,7 @@ endif()
 
 if(ENABLE_FABM)
     add_definitions(-DFABM)
+    set(ENV{FABM_BASE} "${FABM_BASE}")
 endif()
 
 include(ConfigProjectVersion)
