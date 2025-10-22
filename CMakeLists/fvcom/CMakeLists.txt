@@ -140,7 +140,7 @@ if (ENABLE_FABM)
       set(FABM_FORCED_REAL_KIND "SELECTED_REAL_KIND(6)")
     endif()
     add_subdirectory($ENV{FABM_BASE} fabm)
-    set (MODS ${MODS} ${srcdir}/mod_fabm_data.F ${srcdir}/mod_fabm_3D.F)
+    set(MODS ${MODS} ${srcdir}/mod_fabm_data.F ${srcdir}/mod_fabm_3D.F)
 endif()
 
 set (MODS_W
@@ -211,7 +211,7 @@ ${srcdir}/adv_t_rk.F
 ${srcdir}/adv_q_rk.F
 ${srcdir}/fct_t.F
 ${srcdir}/vdif_ts.F
-${srcdir}/vdif_ts_gom.F
+#${srcdir}/vdif_ts_gom.F
 ${srcdir}/fct_s.F
 ${srcdir}/bcond_ts.F
 ${srcdir}/adjust_ts.F

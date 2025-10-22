@@ -4,15 +4,13 @@ module load netCDF/4.9.2-gompi-2023a
 module load netCDF-Fortran/4.6.1-gompi-2023a
 module load PETSc/3.20.3-foss-2023a
 
-# Location of fabm
+# Location of your fabm directory (modify if needed)
 export FABM_BASE=${HOME}/fvcom/compile/fabm/
-
-echo 'fabm located at '${FABM_BASE}'src'
 
 FC=mpif90 CC=mpicc CXX=mpicxx \
 cmake -S /cluster/home/hes001/fvcom/compile/fvcom-cmake  -B build \
       -DCMAKE_VERBOSE_MAKEFILE=ON \
-      -DENABLE_FABM=ON \
+      -DENABLE_FABM=OFF \
       -DENABLE_RIVER_FLOAT=ON \
       -DENABLE_HEATING_CALCULATED=ON \
       -DENABLE_TVD=ON \
