@@ -131,6 +131,12 @@ cmake --build build -- -j1 VERBOSE=1
             cp build/*[!.]* "$OUTPUT_DIR/" 2>/dev/null || echo "Warning: Could not find binaries to copy"
         fi
         
+        # Copy lib folder if it exists
+        if [ -d "build/lib" ]; then
+            cp -r "build/lib" "$OUTPUT_DIR/"
+            echo "Copied lib folder from build/lib/"
+        fi
+        
         # Copy this script to the folder
         cp "$0" "$OUTPUT_DIR/"
         echo "Copied build script to $OUTPUT_DIR/"
