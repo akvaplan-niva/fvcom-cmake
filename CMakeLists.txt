@@ -588,10 +588,6 @@ if(ENABLE_TVD)
     add_definitions(-DTVD)
 endif()
 
-if(ENABLE_ICENORKYST)
-    add_definitions(-DICENORKYST)
-endif()
-
 if(ENABLE_NOVELNESTING)
     add_definitions(-DNOVELNESTING)
 endif()
